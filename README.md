@@ -164,7 +164,8 @@ List of variables that will get expanded:
 Steam Loader
 ============
 
-Mini-Launcher can also be used to help launching games that require the Steam client. This is often referred to as a _"Steam loader"_.
+Mini-Launcher can also be used to help launching games that require the Steam client.<br />
+This is often referred to as a _"Steam loader"_.
 
 > [!TIP]
 > If you have no idea what I'm talking about, I invite you to read [my blog post about it](https://xan105.com/blog/scripting-a-steam-loader-using-gopherlua).
@@ -172,7 +173,8 @@ Mini-Launcher can also be used to help launching games that require the Steam cl
 <details>
 <summary>You need to combine several options together and use the Lua API</summary>
 <br />
-*Config file*
+  
+_Config file_
 
 ```json
 {
@@ -193,8 +195,7 @@ Mini-Launcher can also be used to help launching games that require the Steam cl
 }
 ```
 
-> [!TIP]
-> To force inject steamclient/GameOverlayRenderer dll(s) use the `addons` option.
+💡 To force inject steamclient or overlay dll(s) use the `addons` option:
 
 ```json
 {
@@ -205,7 +206,7 @@ Mini-Launcher can also be used to help launching games that require the Steam cl
 }
 ```
 
-*steamclient.lua*
+_steamclient.lua_
 
 ```lua
 local process = require("process")
