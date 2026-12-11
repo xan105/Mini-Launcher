@@ -608,7 +608,7 @@ local steamclient = require("steamclient")
   If omitted they are set automatically by looking for `steam_appid.txt`, `steamclient(64).dll` within the launcher's current working directory and parent directory.
   
 > [!TIP]
-> To force inject steamclient/GameOverlayRenderer dll(s) use the `addons` option.
+> To force inject steamclient or overlay dll(s) use the `addons` option.
  
 **Full example:**
 
