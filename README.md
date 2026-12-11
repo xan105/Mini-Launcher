@@ -161,6 +161,76 @@ List of variables that will get expanded:
 - `%SCREENHEIGHT%`, `%YRES%`: Current primary display vertical resolution (DPI Aware)
 - `%SCREENREFRESH%`: Current primary display refresh rate
 
+Steam Loader
+============
+
+Mini-Launcher can also be used to help launching games that require the Steam client. This is often referred to as a _"Steam loader"_.
+
+> [!TIP]
+> If you have no idea what I'm talking about, I invite you to read [my blog post about it](https://xan105.com/blog/scripting-a-steam-loader-using-gopherlua).
+
+<details>
+<summary>You need to combine several options together and use the Lua API</summary>
+<br />
+*Config file*
+
+```json
+{
+  "bin": "SteamWorksExample.exe",
+  "env": {
+    "SteamAppId": "480",
+    "SteamGameId": "480",
+    "SteamClientLaunch": "1",
+    "SteamEnv": "1",
+    "SteamPath": "%PROCESS%"
+  },
+  "script": {
+    "path": "steamclient.lua",
+    "fs": true,
+    "reg": true
+  },
+  "wait": true
+}
+```
+
+> [!TIP]
+> To force inject steamclient/GameOverlayRenderer dll(s) use the `addons` option.
+
+```json
+{
+  "addons": [
+    { "path": "steamclient64.dll", "required": true},
+    { "path": "GameOverlayRenderer64.dll", "required": true}
+  ]
+}
+```
+
+*steamclient.lua*
+
+```lua
+local process = require("process")
+local steamclient = require("steamclient")
+
+if steamclient.HasGenuineDLL() then
+  local backup = steamclient.Backup()
+  steamclient.Load() -- auto
+  -- or
+  steamclient.load({ -- manual override
+    appid: "480", 
+    dll: "steamclient.dll", 
+    dll64: "steamclient64.dll", 
+    user: 1999874061
+  })
+  process.On("will-quit", function() 
+    steamclient.Restore(backup)
+  end)
+ end
+```
+  
+</details>
+
+Fore more details please refer to [CONFIG_FILE.md](/CONFIG_FILE.md) and [LUA_API.md](/LUA_API.md).
+
 Build
 =====
 

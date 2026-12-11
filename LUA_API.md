@@ -563,7 +563,7 @@ These utilities can be used to create what is often referred to as a _"Steam loa
 💡If you have no idea what I'm talking about, I invite you to read [my blog post about it](https://xan105.com/blog/scripting-a-steam-loader-using-gopherlua).
 
 > [!IMPORTANT]
-> You also have to set Steam-related env. var. with `env:{key:value,...}` in the config file.
+> You also have to set Steam-related env. var. with `env:{key:value,...}` in the config file for this to work.
 
 ```json
 {
@@ -610,7 +610,6 @@ local steamclient = require("steamclient")
 > [!TIP]
 > To force inject steamclient/GameOverlayRenderer dll(s) use the `addons` option.
  
-
 **Full example:**
 
 ```lua
@@ -619,7 +618,14 @@ local steamclient = require("steamclient")
 
 if steamclient.HasGenuineDLL() then
   local backup = steamclient.Backup()
-  steamclient.Load()
+  steamclient.Load() -- auto
+  -- or
+  steamclient.load({ -- manual override
+    appid: "480", 
+    dll: "steamclient.dll", 
+    dll64: "steamclient64.dll", 
+    user: 1999874061
+  })
   process.On("will-quit", function() 
     steamclient.Restore(backup)
   end)
